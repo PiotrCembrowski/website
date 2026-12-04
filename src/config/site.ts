@@ -9,7 +9,7 @@
  */
 
 /** Production domain. SITE_URL overrides it (e.g. for a staging deploy). */
-export const DEFAULT_SITE_URL = "https://originalbedroomrocker.space";
+export const DEFAULT_SITE_URL = "https://www.originalbedroomrocker.space";
 
 function normalizeUrl(url: string): string {
   return url.replace(/\/+$/, "");

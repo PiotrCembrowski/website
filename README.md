@@ -56,7 +56,7 @@ All are read at **build time** (it's a static site). `NEXT_PUBLIC_*` values end 
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `SITE_URL` | `https://originalbedroomrocker.space` | Canonical origin. Every canonical, Open Graph URL, sitemap entry and JSON-LD URL derives from it. Override only for a staging deploy. |
+| `SITE_URL` | `https://www.originalbedroomrocker.space` | Canonical origin. Every canonical, Open Graph URL, sitemap entry and JSON-LD URL derives from it. Override only for a staging deploy. |
 | `NEXT_PUBLIC_SHOW_DEMOS` | unset | `true` shows demo games (`demo: true`, e.g. Amp Catch). Never on in production. Demos never go in the sitemap. |
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | unset | POST endpoint for the contact form (e.g. Formspree). Unset → the form is disabled with a "coming soon" note. |
 | `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` | unset | POST endpoint for newsletter sign-ups. Unset → disabled with a "coming soon" note. |
@@ -213,7 +213,7 @@ The first must be `200` (not a 301/308), the second `404`.
 
 ### Before going live
 
-- The domain (`https://originalbedroomrocker.space`, in `src/config/site.ts`) is baked into canonicals, the sitemap and OG tags at build time: change it there and rebuild if it ever moves.
+- The domain (`https://www.originalbedroomrocker.space`, in `src/config/site.ts`; it matches the primary domain in Vercel, where the bare domain redirects to `www.`) is baked into canonicals, the sitemap and OG tags at build time: change it there and rebuild if it ever moves.
 - Work through the `TODO(owner)` list: `grep -rn "TODO(owner)" src scripts public`.
 
 ---
