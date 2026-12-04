@@ -1,0 +1,37 @@
+diff --git a/index.html b/index.html
+index 59328f0..9fe45a8 100644
+--- a/index.html
++++ b/index.html
+@@ -7,12 +7,6 @@
+       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+     />
+     <title>NEON LINE TD</title>
+-    <!--
+-      CrazyGames HTML5 SDK v3. Loads only on the portal / with network access;
+-      the game falls back to LocalAdapter when window.CrazyGames is absent,
+-      so a failed load here is harmless in dev or off-portal.
+-    -->
+-    <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+     <style>
+       /* Portal compliance: no text selection, no touch callout/magnifier,
+          no double-tap zoom. The page scrolls vertically so the map menu is
+diff --git a/src/components/GameControls.tsx b/src/components/GameControls.tsx
+index b158b9c..59fef1c 100644
+--- a/src/components/GameControls.tsx
++++ b/src/components/GameControls.tsx
+@@ -111,6 +111,7 @@ export function GameControls({
+         >
+           ?
+         </button>
++        {adapter.environment() === 'crazygames' && (
+         <button
+           type="button"
+           className="control-button bonus"
+@@ -120,6 +121,7 @@ export function GameControls({
+         >
+           +${REWARDED_BONUS} ad
+         </button>
++        )}
+       </div>
+ 
+       {snapshot.phase !== 'playing' && (
