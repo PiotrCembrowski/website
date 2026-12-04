@@ -20,6 +20,9 @@ export default defineConfig([
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
       ],
       "@typescript-eslint/consistent-type-imports": "error",
+      // role="list" on <ul>/<ol> is deliberate: Safari drops list semantics
+      // when list-style is none (Tailwind's preflight default).
+      "jsx-a11y/no-redundant-roles": ["error", { nav: ["navigation"], ul: ["list"], ol: ["list"] }],
     },
   },
   globalIgnores([

@@ -1,19 +1,9 @@
 import { site } from "@/config/site";
-import { games as catalog, type Game, type GameStatus } from "@/data/games";
+import { games as catalog, type Game } from "@/data/games";
+import { computeIsNew, releaseTimestamp, slugify, statusLabels } from "@/lib/game-utils";
 
 export type { Game, GameStatus } from "@/data/games";
-
-/** Days a released game counts as NEW. */
-export const NEW_WINDOW_DAYS = 30;
-
-export function slugify(text: string): string {
-  return text
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
+export { slugify, statusLabels, formatDate, NEW_WINDOW_DAYS } from "@/lib/game-utils";
 
 /** Games shown on the site: demos only when NEXT_PUBLIC_SHOW_DEMOS=true. */
 export function visibleGames(all: readonly Game[] = catalog, showDemos = site.showDemos): Game[] {
@@ -29,17 +19,11 @@ export function isPlayable(game: Game): boolean {
 }
 
 function releaseTime(game: Game): number | null {
-  if (!game.releaseDate) return null;
-  const t = Date.parse(`${game.releaseDate}T00:00:00Z`);
-  return Number.isNaN(t) ? null : t;
+  return releaseTimestamp(game.releaseDate);
 }
 
-/** NEW = released, with a release date within the last 30 days (not in the future). */
 export function isNew(game: Game, now: number = Date.now()): boolean {
-  if (game.status !== "released") return false;
-  const t = releaseTime(game);
-  if (t === null || t > now) return false;
-  return now - t <= NEW_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+  return computeIsNew(game.status, game.releaseDate, now);
 }
 
 /** First visible featured game, if any. */
@@ -100,22 +84,9 @@ export function getGenres(list: readonly Game[] = visibleGames()): GenreOption[]
   return [...map.values()].sort((a, b) => a.label.localeCompare(b.label));
 }
 
-export const statusLabels: Record<GameStatus, string> = {
-  released: "Released",
-  "early-access": "Early access",
-  "in-development": "In development",
-  "coming-soon": "Coming soon",
-};
-
 /** Human status shown in info panels ("Demo build" for demo entries). */
 export function statusText(game: Game): string {
   return game.demo ? "Demo build" : statusLabels[game.status];
-}
-
-export function formatDate(iso: string): string {
-  const t = Date.parse(`${iso}T00:00:00Z`);
-  if (Number.isNaN(t)) return iso;
-  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(t);
 }
 
 /** Plain-text description trimmed to ~155 chars for meta tags. */
@@ -132,12 +103,4 @@ export function paragraphs(text: string): string[] {
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
-}
-
-/** Search haystack: title, tagline and tags. */
-export function matchesQuery(game: Game, query: string): boolean {
-  const q = query.trim().toLowerCase();
-  if (!q) return true;
-  const hay = [game.title, game.tagline, ...(game.tags ?? [])].join(" ").toLowerCase();
-  return q.split(/\s+/).every((word) => hay.includes(word));
 }
