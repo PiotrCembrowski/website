@@ -1,0 +1,575 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------------
+   Design tokens (contrast checked, WCAG AA). Text on accent / accent-2 fills
+   is ALWAYS #101010: off-white on #FF5A1F is only 2.8:1.
+   ------------------------------------------------------------------------ */
+@theme {
+  --color-bg: #101010;
+  --color-surface: #191919;
+  --color-line: #2e2e2e;
+  --color-line-strong: #3a3a3a;
+  --color-text: #f4f1ea; /* 16.9:1 on bg, 15.6:1 on surface */
+  --color-muted: #9a968e; /* 6.5:1 on bg, 6.0:1 on surface */
+  --color-accent: #ff5a1f; /* 6.1:1 as text on bg */
+  --color-accent-2: #b7f34a; /* 14.4:1 on bg */
+  --color-ink: #101010; /* text on accent fills */
+  --color-disabled: #2a2a2a;
+
+  --font-display: var(--font-big-shoulders), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --text-hero: clamp(72px, 15vw, 232px);
+  --text-d1: clamp(56px, 9vw, 112px);
+  --text-d2: clamp(40px, 6vw, 68px);
+  --text-d3: clamp(30px, 4vw, 44px);
+  --text-d4: clamp(24px, 2.6vw, 30px);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* ------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (min-width: 1024px) {
+    body {
+      font-size: 18px;
+    }
+  }
+  main {
+    flex: 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  ::selection {
+    background: var(--color-accent-2);
+    color: var(--color-ink);
+  }
+  /* Brand focus ring on every interactive element. */
+  :focus-visible {
+    outline: 3px solid var(--color-accent-2);
+    outline-offset: 3px;
+  }
+  /* Route-change focus target (the page h1) shouldn't flash a ring. */
+  [data-route-focus]:focus:not(:focus-visible) {
+    outline: none;
+  }
+  kbd {
+    font-family: var(--font-body);
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Components
+   ------------------------------------------------------------------------ */
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 40px;
+    }
+  }
+
+  .label {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .label-sm {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .measure {
+    max-width: 62ch;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 100;
+    transform: translateY(-160%);
+    background: var(--color-accent-2);
+    color: var(--color-ink);
+    padding: 12px 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* Text link with underline in accent */
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .link-underline:hover {
+    color: var(--color-accent);
+  }
+
+  /* ---------------- Buttons ---------------- */
+  .btn {
+    --notch: 12px;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    line-height: 1.1;
+    cursor: pointer;
+    user-select: none;
+    border: 0;
+    background: transparent;
+    transition: transform 140ms var(--ease-out-quart);
+  }
+  .btn-sm {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+  }
+  .btn-primary {
+    color: var(--color-ink);
+  }
+  /* Fill on a pseudo-element so the clipped corner and the hover shadow
+     (drop-shadow follows the clipped shape) both work. */
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%);
+  }
+  .btn-secondary {
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 2px var(--color-text);
+  }
+  .btn-ghost {
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 2px var(--color-line-strong);
+  }
+  .btn:not(:disabled):not([aria-disabled="true"]):hover {
+    transform: translate(-2px, -2px);
+  }
+  .btn-primary:not(:disabled):not([aria-disabled="true"]):hover {
+    filter: drop-shadow(4px 4px 0 var(--color-text));
+  }
+  .btn-secondary:not(:disabled):not([aria-disabled="true"]):hover,
+  .btn-ghost:not(:disabled):not([aria-disabled="true"]):hover {
+    box-shadow:
+      inset 0 0 0 2px var(--color-text),
+      4px 4px 0 var(--color-text);
+  }
+  .btn:not(:disabled):not([aria-disabled="true"]):active {
+    transform: translate(1px, 1px);
+    filter: none;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    color: var(--color-muted);
+    box-shadow: none;
+    background: var(--color-disabled);
+  }
+  .btn-primary:disabled::before,
+  .btn-primary[aria-disabled="true"]::before {
+    background: var(--color-disabled);
+  }
+
+  /* ---------------- Badges ---------------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 3px 8px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 10.5px;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: 2px solid currentColor;
+  }
+  .badge-new {
+    background: var(--color-accent-2);
+    border-color: var(--color-accent-2);
+    color: var(--color-ink);
+  }
+  .badge-featured {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+  .badge-demo {
+    background: var(--color-accent-2);
+    border-color: var(--color-accent-2);
+    color: var(--color-ink);
+  }
+  .badge-in-development {
+    color: var(--color-accent-2);
+  }
+  .badge-early-access {
+    color: var(--color-accent);
+  }
+  .badge-coming-soon {
+    color: var(--color-muted);
+  }
+  .badge-released {
+    color: var(--color-text);
+  }
+  .badge-plain {
+    color: var(--color-text);
+    border-color: var(--color-line-strong);
+  }
+
+  /* ---------------- Tape / zine label ---------------- */
+  .tape {
+    display: inline-block;
+    background: var(--color-accent-2);
+    color: var(--color-ink);
+    padding: 5px 12px 4px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    transform: rotate(-3deg);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.4);
+  }
+
+  /* ---------------- kbd ---------------- */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border: 2px solid var(--color-line-strong);
+    background: var(--color-bg);
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  /* ---------------- Wordmark ---------------- */
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--text-hero);
+    line-height: 0.8;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .wordmark-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-text);
+    font-weight: 700;
+  }
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-line-strong);
+  }
+
+  /* ---------------- Section edges ---------------- */
+  .edge-angled {
+    clip-path: polygon(0 clamp(20px, 4vw, 56px), 100% 0, 100% 100%, 0 100%);
+    padding-top: clamp(20px, 4vw, 56px);
+  }
+  .edge-torn {
+    position: relative;
+  }
+  .edge-torn::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -13px;
+    height: 14px;
+    background: inherit;
+    clip-path: polygon(
+      0 100%, 0 45%, 3% 80%, 6% 20%, 9% 70%, 12% 35%, 15% 85%, 19% 10%, 22% 60%, 25% 30%, 29% 75%, 32% 15%, 35% 65%,
+      39% 40%, 42% 90%, 45% 20%, 49% 70%, 52% 25%, 55% 80%, 59% 5%, 62% 55%, 66% 30%, 69% 85%, 72% 15%, 76% 65%,
+      79% 35%, 82% 80%, 86% 10%, 89% 60%, 92% 30%, 95% 75%, 98% 20%, 100% 55%, 100% 100%
+    );
+  }
+
+  /* ---------------- Marquee (slogan tape) ---------------- */
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    animation: marquee 38s linear infinite;
+  }
+
+  /* ---------------- Grain ---------------- */
+  .grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    opacity: 0.14;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------------- Cards ---------------- */
+  .card-art {
+    overflow: hidden;
+  }
+  .card-art > * {
+    transition: transform 420ms var(--ease-out-quart);
+  }
+  .group:hover .card-art > *,
+  .group:focus-within .card-art > * {
+    transform: scale(1.045);
+  }
+  .card-lift {
+    transition: transform 220ms var(--ease-out-quart);
+  }
+  .card-lift:hover,
+  .card-lift:focus-within {
+    transform: translate(-3px, -3px);
+  }
+
+  /* Stretched link: the whole card is clickable through one link. */
+  .stretched-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* Hard offset frame used for featured art */
+  .frame-offset {
+    border: 2px solid var(--color-text);
+    box-shadow: 12px 12px 0 var(--color-accent);
+  }
+
+  /* ---------------- Loader ---------------- */
+  .loader-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 36px;
+  }
+  .loader-bars span {
+    width: 9px;
+    height: 100%;
+    background: var(--color-accent);
+    transform-origin: bottom;
+    animation: bars 900ms ease-in-out infinite;
+  }
+  .loader-bars span:nth-child(2) {
+    animation-delay: 120ms;
+  }
+  .loader-bars span:nth-child(3) {
+    animation-delay: 240ms;
+  }
+  .loader-bars span:nth-child(4) {
+    animation-delay: 360ms;
+    background: var(--color-text);
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Motion. Content is visible without JS: elements only start hidden once the
+   inline script in <head> has added `js` to <html>.
+   ------------------------------------------------------------------------ */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-18px, 14px) rotate(8deg);
+  }
+}
+@keyframes drift-slow {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(10px, -12px);
+  }
+}
+@keyframes bars {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.js .rise {
+  animation: rise 760ms var(--ease-out-quart) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+}
+.drift {
+  animation: drift 14s ease-in-out infinite;
+}
+.drift-slow {
+  animation: drift-slow 11s ease-in-out infinite;
+}
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms var(--ease-out-quart),
+    transform 700ms var(--ease-out-quart);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page transitions: a simple crossfade (React <ViewTransition>). The header
+   stays anchored. Browsers without support navigate normally. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .rise {
+    animation: none;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee-track,
+  .drift,
+  .drift-slow {
+    animation: none !important;
+  }
+  .card-art > *,
+  .card-lift {
+    transform: none !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

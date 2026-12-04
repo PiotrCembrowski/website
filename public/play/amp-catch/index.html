@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Amp Catch</title>
+<style>
+html,body{margin:0;height:100%;background:#101010;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;outline:none}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Amp Catch. Arrow keys or A and D move the amp, P pauses, Space starts."></canvas>
+<script>
+(function () {
+  "use strict";
+  var C = { bg: "#101010", line: "#2E2E2E", text: "#F4F1EA", muted: "#9A968E", orange: "#FF5A1F", lime: "#B7F34A" };
+  var cv = document.getElementById("c"), ctx = cv.getContext("2d");
+  var W = 0, H = 0, S = 1, dpr = 1;
+  var state = "title", score = 0, best = 0, misses = 0, notes = [], sparks = [];
+  var amp = { x: 0.5, w: 0.14 }, keys = {}, spawnT = 0, elapsed = 0, last = 0, dragging = false;
+
+  function post(type, extra) {
+    try { if (parent !== window) parent.postMessage(Object.assign({ source: "obr-game", type: type }, extra || {}), "*"); } catch (e) {}
+  }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight; S = Math.min(W / 640, H / 360);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function reset() { score = 0; misses = 0; notes = []; sparks = []; spawnT = 0; elapsed = 0; amp.x = 0.5; }
+  function start() { reset(); state = "play"; post("start"); }
+  function speed() { return 0.28 + Math.min(elapsed / 60, 1) * 0.42; }
+
+  function spawn() {
+    notes.push({ x: 0.06 + Math.random() * 0.88, y: -0.05, v: speed() * (0.8 + Math.random() * 0.4), r: Math.random() * 6.28, kind: Math.random() < 0.2 ? 1 : 0 });
+  }
+
+  function update(dt) {
+    if (state !== "play") return;
+    elapsed += dt;
+    var dir = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
+    amp.x = Math.max(amp.w / 2, Math.min(1 - amp.w / 2, amp.x + dir * dt * 0.85));
+    spawnT -= dt;
+    if (spawnT <= 0) { spawn(); spawnT = Math.max(0.38, 1.1 - elapsed / 70); }
+    var ampY = 1 - 64 * S / H;
+    for (var i = notes.length - 1; i >= 0; i--) {
+      var n = notes[i]; n.y += n.v * dt; n.r += dt * 2;
+      if (n.y >= ampY - 0.02 && n.y <= ampY + 0.05 && Math.abs(n.x - amp.x) < amp.w / 2 + 0.02) {
+        notes.splice(i, 1); score += n.kind ? 3 : 1; burst(n.x * W, ampY * H, n.kind ? C.lime : C.orange);
+      } else if (n.y > 1.05) {
+        notes.splice(i, 1); misses++;
+        if (misses >= 3) { state = "over"; best = Math.max(best, score); post("gameover", { score: score }); }
+      }
+    }
+    for (var j = sparks.length - 1; j >= 0; j--) {
+      var p = sparks[j]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; p.t -= dt;
+      if (p.t <= 0) sparks.splice(j, 1);
+    }
+  }
+  function burst(x, y, col) {
+    for (var k = 0; k < 10; k++) sparks.push({ x: x, y: y, vx: (Math.random() - 0.5) * 380, vy: -Math.random() * 320, t: 0.5, c: col });
+  }
+
+  function text(str, x, y, size, col, align) {
+    ctx.fillStyle = col; ctx.textAlign = align || "center"; ctx.textBaseline = "middle";
+    ctx.font = "900 " + Math.round(size * S) + "px 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif";
+    ctx.fillText(str, x, y);
+  }
+  function drawNote(n) {
+    var x = n.x * W, y = n.y * H, s = 14 * S;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(n.r) * 0.25);
+    ctx.fillStyle = n.kind ? C.lime : C.text; ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 3 * S;
+    ctx.beginPath(); ctx.ellipse(0, s * 0.6, s * 0.62, s * 0.45, -0.4, 0, 6.29); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s * 0.52, s * 0.5); ctx.lineTo(s * 0.52, -s * 1.1); ctx.lineTo(s * 1.1, -s * 0.7); ctx.stroke();
+    ctx.restore();
+  }
+  function drawAmp() {
+    var w = amp.w * W, h = 40 * S, x = amp.x * W - w / 2, y = H - 64 * S;
+    ctx.fillStyle = C.orange; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = C.bg; ctx.fillRect(x + 5 * S, y + 9 * S, w - 10 * S, h - 14 * S);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+    for (var gx = x + 9 * S; gx < x + w - 6 * S; gx += 6 * S) { ctx.beginPath(); ctx.moveTo(gx, y + 11 * S); ctx.lineTo(gx, y + h - 7 * S); ctx.stroke(); }
+    ctx.fillStyle = C.lime; ctx.fillRect(x + 6 * S, y + 3 * S, 4 * S, 4 * S); ctx.fillRect(x + 13 * S, y + 3 * S, 4 * S, 4 * S);
+  }
+  function draw() {
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(183,243,74,0.18)"; ctx.lineWidth = 2 * S;
+    for (var r = 1; r <= 4; r++) { ctx.beginPath(); ctx.arc(W * 0.12, H * 1.05, r * 70 * S, 0, 6.29); ctx.stroke(); }
+    ctx.fillStyle = C.line; ctx.fillRect(0, H - 22 * S, W, 2 * S);
+    for (var i = 0; i < notes.length; i++) drawNote(notes[i]);
+    for (var j = 0; j < sparks.length; j++) { var p = sparks[j]; ctx.globalAlpha = Math.max(p.t * 2, 0); ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, 4 * S, 4 * S); }
+    ctx.globalAlpha = 1;
+    drawAmp();
+    text("SCORE " + score, 18 * S, 24 * S, 20, C.text, "left");
+    for (var m = 0; m < 3; m++) { ctx.fillStyle = m < misses ? C.line : C.orange; ctx.fillRect(W - (28 + m * 20) * S, 16 * S, 14 * S, 14 * S); }
+    if (state !== "play") {
+      ctx.fillStyle = "rgba(16,16,16,0.78)"; ctx.fillRect(0, 0, W, H);
+      if (state === "title") { text("AMP CATCH", W / 2, H * 0.4, 64, C.text); text("SPACE / TAP TO START", W / 2, H * 0.58, 16, C.lime); }
+      if (state === "pause") { text("PAUSED", W / 2, H * 0.44, 56, C.text); text("P TO RESUME", W / 2, H * 0.58, 16, C.lime); }
+      if (state === "over") { text("SET OVER", W / 2, H * 0.36, 60, C.orange); text("SCORE " + score + "  ·  BEST " + best, W / 2, H * 0.52, 20, C.text); text("SPACE / TAP TO PLAY AGAIN", W / 2, H * 0.64, 16, C.lime); }
+      text("← → / A D MOVE  ·  P PAUSE  ·  DRAG ON TOUCH", W / 2, H - 40 * S, 11, C.muted);
+    }
+  }
+  function frame(t) {
+    var dt = Math.min((t - (last || t)) / 1000, 0.05); last = t;
+    update(dt); draw(); requestAnimationFrame(frame);
+  }
+
+  function togglePause() {
+    if (state === "play") { state = "pause"; post("pause"); }
+    else if (state === "pause") { state = "play"; post("resume"); }
+  }
+  window.addEventListener("keydown", function (e) {
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].indexOf(e.code) >= 0) e.preventDefault();
+    keys[e.code] = true;
+    if (e.code === "KeyP") togglePause();
+    else if ((e.code === "Space" || e.code === "Enter") && (state === "title" || state === "over")) start();
+  });
+  window.addEventListener("keyup", function (e) { keys[e.code] = false; });
+  window.addEventListener("blur", function () { keys = {}; if (state === "play") { state = "pause"; post("pause"); } });
+  function pointerX(e) { amp.x = Math.max(amp.w / 2, Math.min(1 - amp.w / 2, e.clientX / W)); }
+  cv.addEventListener("pointerdown", function (e) {
+    cv.focus();
+    if (state === "title" || state === "over") { start(); return; }
+    if (state === "pause") { state = "play"; return; }
+    dragging = true; cv.setPointerCapture(e.pointerId); pointerX(e);
+  });
+  cv.addEventListener("pointermove", function (e) { if (dragging && state === "play") pointerX(e); });
+  cv.addEventListener("pointerup", function () { dragging = false; });
+  cv.addEventListener("pointercancel", function () { dragging = false; });
+  window.addEventListener("resize", resize);
+
+  resize(); cv.focus(); requestAnimationFrame(frame); post("ready");
+})();
+</script>
+</body>
+</html>
