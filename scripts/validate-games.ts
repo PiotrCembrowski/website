@@ -133,13 +133,6 @@ news.forEach((item, i) => {
   if (!item.title?.trim() || !item.body?.trim()) errors.push(`${id}: news needs a title and body`);
 });
 
-if (site.isPlaceholderUrl) {
-  warnings.push(
-    `siteUrl is still the placeholder ${site.siteUrl}. Canonicals, sitemap and OG URLs will point at it.\n` +
-      "    Set SITE_URL=https://your-domain or update src/config/site.ts before deploying.",
-  );
-}
-
 const bar = "=".repeat(72);
 if (warnings.length) {
   console.warn(`\n${bar}\n⚠  validate-games: ${warnings.length} warning(s)\n${bar}`);

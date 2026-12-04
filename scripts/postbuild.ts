@@ -25,8 +25,3 @@ if (!site.showDemos) {
     }
   }
 }
-
-if (site.isPlaceholderUrl) {
-  const bar = "!".repeat(72);
-  console.warn(`\n${bar}\n  WARNING: siteUrl is the placeholder ${site.siteUrl}\n  Canonical URLs, sitemap and Open Graph tags point at it.\n  Set SITE_URL (or edit src/config/site.ts) before deploying.\n${bar}\n`);
-}

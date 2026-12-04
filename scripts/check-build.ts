@@ -183,7 +183,7 @@ if (existsSync(jsDir)) {
     .reduce((sum, f) => sum + statSync(path.join(jsDir, f)).size, 0);
   notes.push(`all JS chunks (raw, not per page): ${(total / 1024).toFixed(0)} KB`);
 }
-if (site.isPlaceholderUrl) notes.push(`siteUrl is the placeholder ${site.siteUrl}`);
+notes.push(`siteUrl: ${site.siteUrl}`);
 
 for (const n of notes) console.log(`  · ${n}`);
 if (errors.length) {

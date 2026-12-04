@@ -8,16 +8,14 @@
  * available to server components and build scripts.
  */
 
-/** Placeholder domain. `.example` is reserved and can never resolve. */
-export const PLACEHOLDER_SITE_URL = "https://originalbedroomrockers.example";
+/** Production domain. SITE_URL overrides it (e.g. for a staging deploy). */
+export const DEFAULT_SITE_URL = "https://originalbedroomrocker.space";
 
 function normalizeUrl(url: string): string {
   return url.replace(/\/+$/, "");
 }
 
-// TODO(owner): set the real production domain here, or set SITE_URL in the
-// build environment (e.g. SITE_URL=https://example.com npm run build).
-const siteUrl = normalizeUrl(process.env.SITE_URL || PLACEHOLDER_SITE_URL);
+const siteUrl = normalizeUrl(process.env.SITE_URL || DEFAULT_SITE_URL);
 
 function envFlag(value: string | undefined): boolean {
   return value === "true" || value === "1";
@@ -40,7 +38,6 @@ export const site = {
   tagline: "Independent game makers. Original ideas. Games built to be played.",
   locale: "en",
   siteUrl,
-  isPlaceholderUrl: siteUrl === PLACEHOLDER_SITE_URL,
 
   /**
    * Origin that serves the raw game builds under `/play/<slug>/`.

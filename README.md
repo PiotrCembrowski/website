@@ -34,7 +34,7 @@ NEXT_PUBLIC_SHOW_DEMOS=true npm run dev
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server (Turbopack). |
-| `npm run build` | `validate-games` → `next build` (static export to `out/`) → post-build step (strips demo builds unless demos are on, warns about the placeholder domain). |
+| `npm run build` | `validate-games` → `next build` (static export to `out/`) → post-build step (strips demo builds unless demos are on). |
 | `npm run typecheck` | `next typegen` + `tsc --noEmit`. |
 | `npm run lint` | ESLint (flat config): `eslint-config-next` (core web vitals + TypeScript) + `jsx-a11y` recommended. |
 | `npm run validate-games` | Checks the game catalog and news: slugs, required fields, alt text, dates, and that every `player.url`, cover, screenshot and `ogImage` file exists in `public/`. Runs before every build. |
@@ -55,7 +55,7 @@ All are read at **build time** (it's a static site). `NEXT_PUBLIC_*` values end 
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `SITE_URL` | `https://originalbedroomrockers.example` (placeholder) | Canonical origin. Every canonical, Open Graph URL, sitemap entry and JSON-LD URL derives from it. The build prints a loud warning while it's the placeholder. |
+| `SITE_URL` | `https://originalbedroomrocker.space` | Canonical origin. Every canonical, Open Graph URL, sitemap entry and JSON-LD URL derives from it. Override only for a staging deploy. |
 | `NEXT_PUBLIC_SHOW_DEMOS` | unset | `true` shows demo games (`demo: true`, e.g. Amp Catch). Never on in production. Demos never go in the sitemap. |
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | unset | POST endpoint for the contact form (e.g. Formspree). Unset → the form is disabled with a "coming soon" note. |
 | `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` | unset | POST endpoint for newsletter sign-ups. Unset → disabled with a "coming soon" note. |
@@ -211,7 +211,7 @@ The first must be `200` (not a 301/308), the second `404`.
 
 ### Before going live
 
-- Set the real domain (`SITE_URL` or `src/config/site.ts`) and rebuild: canonicals and the sitemap are baked into the HTML.
+- The domain (`https://originalbedroomrocker.space`, in `src/config/site.ts`) is baked into canonicals, the sitemap and OG tags at build time: change it there and rebuild if it ever moves.
 - Work through the `TODO(owner)` list: `grep -rn "TODO(owner)" src scripts public`.
 
 ---
