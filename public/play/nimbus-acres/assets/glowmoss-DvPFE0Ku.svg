@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Glowmoss"><g stroke="#1E1B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 48C20 36 16 30 12 26M32 48C32 34 34 24 32 14M42 48C44 36 48 30 52 26" fill="none" stroke="#3E9878" stroke-width="4"></path>
+<circle cx="12" cy="24" r="5" fill="#C8FFD8"></circle><circle cx="32" cy="13" r="6" fill="#C8FFD8"></circle><circle cx="52" cy="24" r="5" fill="#C8FFD8"></circle>
+<path d="M6 54C10 44 54 44 58 54Z" fill="#5DBB94"></path>
+</g></svg>

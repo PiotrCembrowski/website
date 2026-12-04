@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120" role="img" aria-label="Fluffbeak"><g stroke="#1E1B3A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M48 102V112M43 112H53M72 102V112M67 112H77" fill="none" stroke-width="4"></path>
+<path d="M26 62C12 58 9 76 22 84Z" fill="#FFE7C2"></path>
+<path d="M94 62C108 58 111 76 98 84Z" fill="#FFE7C2"></path>
+<circle cx="60" cy="68" r="37" fill="#FFF6E5"></circle>
+<path d="M46 34C40 24 50 16 56 24C58 12 74 14 70 27C79 24 82 35 73 37Z" fill="#FFFFFF"></path>
+<circle cx="47" cy="62" r="5" fill="#1E1B3A"></circle><circle cx="73" cy="62" r="5" fill="#1E1B3A"></circle>
+<circle cx="48.6" cy="60.4" r="1.6" fill="#FFFFFF" stroke="none"></circle><circle cx="74.6" cy="60.4" r="1.6" fill="#FFFFFF" stroke="none"></circle>
+<ellipse cx="38" cy="75" rx="6" ry="4" fill="#FFB4A8" stroke="none"></ellipse><ellipse cx="82" cy="75" rx="6" ry="4" fill="#FFB4A8" stroke="none"></ellipse>
+<path d="M53 70H67L60 80Z" fill="#FFC94A"></path>
+</g></svg>

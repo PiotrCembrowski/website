@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Tailor Nook"><g stroke="#1E1B3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 148H178L148 182L110 198L84 192L56 182Z" fill="#6E5488"></path>
+<path d="M70 184L74 196M130 186L126 196" fill="none" stroke="#4FAE8A"></path>
+<ellipse cx="100" cy="148" rx="80" ry="16" fill="#5DBB94"></ellipse>
+<rect x="60" y="92" width="80" height="58" fill="#FFB4A8"></rect>
+<path d="M50 96L100 50L150 96Z" fill="#FF7A6B"></path>
+<circle cx="100" cy="78" r="9" fill="#FFF6E5" stroke-width="3"></circle>
+<rect x="70" y="106" width="24" height="20" rx="4" fill="#8FD3F4" stroke-width="3"></rect>
+<path d="M108 150V112H130V150Z" fill="#6E5488"></path>
+<path d="M144 96C150 100 156 100 162 96L166 132L152 134Z" fill="#FFC94A"></path>
+<path d="M148 108L162 106M149 120L164 118" fill="none" stroke="#FF7A6B" stroke-width="3"></path>
+</g></svg>

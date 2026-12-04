@@ -168,6 +168,22 @@ npm run import:tower-defense -- /path/to/tower-defence
 
 If the patch stops applying after the game changes, update it, or move both changes into the game repo behind a build flag.
 
+### Updating Nimbus Acres
+
+Nimbus Acres lives in its own repository (`PiotrCembrowski/farm`, Vite + React + PixiJS). Its site build is made by:
+
+```bash
+npm run import:nimbus-acres -- /path/to/farm
+```
+
+(default path: `../farm`). Same flow as Tower Defense, with `scripts/games/nimbus-acres.patch`, which for the site build only:
+
+1. removes the Google Fonts `<link>`s and bundles Fredoka and Nunito from `@fontsource` packages (installed for the build only, not added to the game's `package.json`);
+2. always uses the no-op platform adapter, so the CrazyGames SDK adapter isn't in the build;
+3. adds `<base href="/play/nimbus-acres/" />` to `<head>`.
+
+The script fails if the output still references a font CDN or the CrazyGames SDK. The game saves progress in `localStorage` under `nimbus-acres:save:v1` (no cookies).
+
 ---
 
 ## Deployment

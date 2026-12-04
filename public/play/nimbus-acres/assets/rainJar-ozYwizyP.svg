@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Rain Jar"><g stroke="#1E1B3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M78 62L74 72M100 62L96 72M122 62L118 72" fill="none" stroke="#4F8FD9" stroke-width="5"></path>
+<path d="M60 54C44 54 44 32 60 32C62 18 82 12 90 26C98 12 122 16 122 32C138 30 144 52 128 54Z" fill="#E7E3FF"></path>
+<path d="M66 92H134V100C150 106 156 118 156 134V170C156 182 146 190 134 190H66C54 190 44 182 44 170V134C44 118 50 106 66 100Z" fill="#D7F1FF"></path>
+<path d="M44 140C70 132 100 150 156 138V170C156 182 146 190 134 190H66C54 190 44 182 44 170Z" fill="#8FD3F4"></path>
+<rect x="68" y="80" width="64" height="14" rx="4" fill="#B98A6A"></rect>
+<path d="M58 124C58 116 62 110 68 108" fill="none" stroke="#FFFFFF" stroke-width="4"></path>
+</g></svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="The Kite, courier airship"><g stroke="#1E1B3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M72 96L82 122M128 96L118 122M100 100V122" fill="none" stroke-width="3"></path>
+<path d="M166 62L192 42V82Z" fill="#FF7A6B"></path>
+<path d="M100 24V8L118 14L100 20" fill="#FF7A6B" stroke-width="3"></path>
+<ellipse cx="100" cy="62" rx="72" ry="40" fill="#FFC94A"></ellipse>
+<path d="M62 30C50 50 50 74 62 94M100 22V102M138 30C150 50 150 74 138 94" fill="none" stroke="#D9A11E" stroke-width="4"></path>
+<path d="M72 120H128L120 148H80Z" fill="#B98A6A"></path>
+<path d="M78 132H122" fill="none" stroke="#8C6448" stroke-width="3"></path>
+<path d="M62 134H74" fill="none" stroke-width="3"></path>
+<ellipse cx="56" cy="134" rx="5" ry="15" fill="#CDB8E8" stroke-width="3"></ellipse>
+</g></svg>

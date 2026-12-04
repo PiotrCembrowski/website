@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Churn Hut"><g stroke="#1E1B3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 148H178L148 182L110 198L84 192L56 182Z" fill="#6E5488"></path>
+<path d="M70 184L74 196M130 186L126 196" fill="none" stroke="#4FAE8A"></path>
+<ellipse cx="100" cy="148" rx="80" ry="16" fill="#5DBB94"></ellipse>
+<rect x="56" y="96" width="84" height="54" fill="#FFF6E5"></rect>
+<path d="M42 100L98 46L154 100Z" fill="#8FD3F4"></path>
+<path d="M64 88L98 56L132 88" fill="none" stroke="#4F8FD9" stroke-width="3"></path>
+<circle cx="70" cy="114" r="7" fill="#8FD3F4" stroke-width="3"></circle><circle cx="126" cy="114" r="7" fill="#8FD3F4" stroke-width="3"></circle>
+<path d="M84 150V120C84 108 112 108 112 120V150Z" fill="#B98A6A"></path>
+<path d="M156 112V92M148 92H164" fill="none"></path>
+<rect x="142" y="110" width="28" height="40" rx="8" fill="#E3D2EE"></rect>
+<path d="M142 124H170M142 136H170" fill="none" stroke="#9C8BEA" stroke-width="3"></path>
+</g></svg>

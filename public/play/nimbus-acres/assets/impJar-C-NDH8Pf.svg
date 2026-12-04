@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Imp Jar"><g stroke="#1E1B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 14H44V18C50 20 52 26 52 32V50C52 55 48 59 43 59H21C16 59 12 55 12 50V32C12 26 14 20 20 18Z" fill="#D7F1FF"></path>
+<rect x="18" y="6" width="28" height="9" rx="3" fill="#B98A6A"></rect>
+<path d="M26 32L24 26L30 30M38 32L40 26L34 30" fill="#FF7A6B" stroke-width="2"></path>
+<circle cx="32" cy="41" r="11" fill="#FF7A6B"></circle>
+<circle cx="28" cy="39" r="1.8" fill="#1E1B3A" stroke="none"></circle><circle cx="36" cy="39" r="1.8" fill="#1E1B3A" stroke="none"></circle>
+<path d="M27 45C30 48 34 48 37 45" fill="none" stroke-width="2.5"></path>
+<path d="M18 28C18 25 20 22 23 21" fill="none" stroke="#FFFFFF"></path>
+</g></svg>

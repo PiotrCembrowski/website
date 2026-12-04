@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Spindle Loom"><g stroke="#1E1B3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 148H178L148 182L110 198L84 192L56 182Z" fill="#6E5488"></path>
+<path d="M70 184L74 196M130 186L126 196" fill="none" stroke="#4FAE8A"></path>
+<ellipse cx="100" cy="148" rx="80" ry="16" fill="#5DBB94"></ellipse>
+<path d="M72 150L82 78H118L128 150Z" fill="#CDB8E8"></path>
+<path d="M90 150V126C90 116 110 116 110 126V150Z" fill="#6E5488"></path>
+<path d="M100 26V106M60 66H140M72 38L128 94M128 38L72 94" fill="none" stroke-width="3"></path>
+<circle cx="100" cy="66" r="40" fill="none" stroke-width="6"></circle>
+<circle cx="100" cy="66" r="40" fill="none" stroke="#B8A9F5" stroke-width="2"></circle>
+<circle cx="100" cy="66" r="10" fill="#FFC94A"></circle>
+<path d="M134 88C146 100 150 116 152 126" fill="none" stroke="#9C8BEA" stroke-width="3"></path>
+<circle cx="154" cy="136" r="13" fill="#B8A9F5"></circle>
+<path d="M144 132C150 134 158 130 164 132M146 142C152 142 160 138 165 140" fill="none" stroke="#6F5BD0" stroke-width="2"></path>
+</g></svg>

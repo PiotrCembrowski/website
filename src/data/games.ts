@@ -125,6 +125,57 @@ export const games: Game[] = [
     // the game is live on a portal.
   },
   {
+    slug: "nimbus-acres",
+    title: "Nimbus Acres",
+    // Copy below is taken from the game's own README and title screen
+    // (PiotrCembrowski/farm). TODO(owner): review the tagline and description.
+    tagline: "Tend the floating isles at dusk.",
+    description: [
+      "A production and time-management game set on floating isles at dusk. Creatures on the central isle produce goods, workshops on the islets turn them into finer goods, and the Kite sells them for coins.",
+      "Meet each isle's goals quickly to earn up to three stars, across seven isles from Firstlight to Dawnreach. Watch out for Gale Imps: tap one five times to seal it into an Imp Jar before it steals your goods. Progress is saved in your browser.",
+    ].join("\n\n"),
+    instructions: [
+      "Tap bare isle ground to sprout a glowmoss patch (it costs one rain charge); when the Rain Jar is empty, tap it to refill. Creatures eat the moss and drop goods: tap them to store them in the Root Cellar before they fade.",
+      "Tap a workshop to turn cellar goods into better ones, then tap the gold bubble to collect. Load the Kite with goods and launch it; coins arrive when it returns. Spend coins on creatures, workshops, upgrades, a bigger cellar and a better Kite.",
+    ].join("\n\n"),
+    controls: [
+      { input: "Click / tap", action: "Sprout moss, collect goods, run workshops, open panels" },
+      { input: "Tap a Gale Imp ×5", action: "Seal it into an Imp Jar" },
+      { input: "[Esc]", action: "Pause" },
+    ],
+    genre: "Time management",
+    tags: ["farming", "production", "floating isles", "three stars"],
+    platforms: ["Browser", "Mobile"],
+    // TODO(owner): switch to "released" and set releaseDate when it launches.
+    status: "in-development",
+    cover: {
+      src: "/assets/games/nimbus-acres/cover.webp",
+      alt: "Nimbus Acres title screen: a grassy floating isle under a purple dusk sky.",
+      width: 1600,
+      height: 1000,
+    },
+    ogImage: "/assets/games/nimbus-acres/og.jpg",
+    screenshots: [
+      {
+        src: "/assets/games/nimbus-acres/gameplay.webp",
+        alt: "Isle 1, Firstlight: Fluffbeaks wander between glowmoss patches on a floating isle, a Sun Egg waits to be collected, and the Kite airship is moored below.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/assets/games/nimbus-acres/isle-map.webp",
+        alt: "The Isle Map: seven isles linked by a dotted path, from Firstlight to Dawnreach, each with three stars to earn.",
+        width: 1600,
+        height: 900,
+      },
+    ],
+    player: {
+      url: "/play/nimbus-acres/index.html",
+      aspectRatio: "16/9",
+      orientation: "landscape",
+    },
+  },
+  {
     slug: "amp-catch",
     title: "Amp Catch",
     tagline: "Catch the falling notes. Drop three and the set is over.",

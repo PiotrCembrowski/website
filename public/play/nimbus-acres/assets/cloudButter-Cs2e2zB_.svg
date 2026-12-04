@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Cloud Butter"><g stroke="#1E1B3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M8 30L20 18H58L46 30Z" fill="#FFF1BF"></path>
+<path d="M46 30L58 18V42L46 54Z" fill="#F2CF6B"></path>
+<rect x="8" y="30" width="38" height="24" rx="2" fill="#FFE59A"></rect>
+<path d="M20 46C17 46 17 41 21 41C21 37 27 37 28 40C30 37 35 38 34 42C37 42 37 46 34 46Z" fill="#FFF6E5" stroke-width="2"></path>
+</g></svg>

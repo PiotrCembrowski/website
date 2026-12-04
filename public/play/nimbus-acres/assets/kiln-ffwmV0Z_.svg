@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Pastry Kiln"><g stroke="#1E1B3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 148H178L148 182L110 198L84 192L56 182Z" fill="#6E5488"></path>
+<path d="M70 184L74 196M130 186L126 196" fill="none" stroke="#4FAE8A"></path>
+<ellipse cx="100" cy="148" rx="80" ry="16" fill="#5DBB94"></ellipse>
+<path d="M92 38C86 30 98 26 92 16M108 38C102 30 114 26 108 16" fill="none" stroke-width="3"></path>
+<path d="M64 150V100C64 82 80 74 84 54H116C120 74 136 82 136 100V150Z" fill="#D98E4A"></path>
+<rect x="80" y="44" width="40" height="12" rx="4" fill="#B26A2F"></rect>
+<path d="M70 90H86M114 90H130M70 124H82M118 124H130" fill="none" stroke="#B26A2F" stroke-width="3"></path>
+<circle cx="100" cy="102" r="16" fill="#3A2A4F"></circle>
+<circle cx="100" cy="102" r="7" fill="#FF8FAB" stroke-width="3"></circle>
+<path d="M84 150V132H116V150Z" fill="#6E5488"></path>
+</g></svg>

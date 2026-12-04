@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Empty islet, locked"><g stroke="#1E1B3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 148H178L148 182L110 198L84 192L56 182Z" fill="#6E5488"></path>
+<path d="M70 184L74 196M130 186L126 196" fill="none" stroke="#4FAE8A"></path>
+<ellipse cx="100" cy="148" rx="80" ry="16" fill="#5DBB94"></ellipse>
+<path d="M62 146V98L100 64L138 98V146" fill="none" stroke="#FFF6E5" stroke-width="3" stroke-dasharray="8 8"></path>
+<path d="M88 108V98C88 84 112 84 112 98V108" fill="none" stroke-width="5"></path>
+<rect x="82" y="106" width="36" height="30" rx="6" fill="#FFC94A"></rect>
+<circle cx="100" cy="119" r="3.5" fill="#1E1B3A" stroke="none"></circle><path d="M100 121V128" fill="none" stroke-width="3"></path>
+</g></svg>

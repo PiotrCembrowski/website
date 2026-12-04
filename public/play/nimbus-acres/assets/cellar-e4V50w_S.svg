@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Root Cellar"><g stroke="#1E1B3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 180V100C30 50 170 50 170 100V180Z" fill="#4E3A66"></path>
+<path d="M40 86L58 94M160 86L142 94M100 52V66M62 62L72 76M138 62L128 76" fill="none" stroke="#6E5488" stroke-width="3"></path>
+<path d="M54 180V108C54 72 146 72 146 108V180Z" fill="#B98A6A"></path>
+<path d="M78 78V180M100 72V180M122 78V180" fill="none" stroke="#8C6448" stroke-width="3"></path>
+<circle cx="132" cy="136" r="5" fill="#FFC94A" stroke-width="3"></circle>
+<path d="M170 30V48" fill="none" stroke-width="3"></path>
+<rect x="160" y="48" width="20" height="26" rx="5" fill="#FFC94A"></rect>
+<rect x="6" y="148" width="36" height="32" rx="3" fill="#E8B07A"></rect>
+<path d="M6 164H42M24 148V180" fill="none" stroke="#B26A2F" stroke-width="3"></path>
+</g></svg>

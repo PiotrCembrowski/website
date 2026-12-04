@@ -15,7 +15,8 @@
     "check-build": "tsx scripts/check-build.ts",
     "preview": "tsx scripts/preview.ts",
     "og-image": "tsx scripts/og-image.ts",
-    "import:tower-defense": "bash scripts/games/import-tower-defense.sh"
+    "import:tower-defense": "bash scripts/games/import-tower-defense.sh",
+    "import:nimbus-acres": "bash scripts/games/import-nimbus-acres.sh"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

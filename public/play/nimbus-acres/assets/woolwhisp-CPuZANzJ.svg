@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120" role="img" aria-label="Woolwhisp"><g stroke="#1E1B3A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 102C38 108 44 112 40 118M60 104C56 110 62 114 58 120M78 102C74 108 80 112 76 118" fill="none" stroke="#B8A9F5" stroke-dasharray="4 5"></path>
+<path d="M24 92C10 92 8 72 22 70C18 52 38 44 46 54C50 34 76 34 78 52C92 46 108 58 98 72C112 76 110 96 94 96C90 104 76 106 70 98C62 106 46 106 42 98C36 100 28 98 24 92Z" fill="#E7E3FF"></path>
+<path d="M30 80C32 76 36 76 38 78M84 80C86 76 90 76 92 78" fill="none" stroke="#B8A9F5" stroke-width="2.5"></path>
+<path d="M47 72C49 76 55 76 57 72M65 72C67 76 73 76 75 72" fill="none"></path>
+<path d="M56 83C58 86 62 86 64 83" fill="none" stroke-width="3"></path>
+<ellipse cx="44" cy="82" rx="5" ry="3.4" fill="#FFB4A8" stroke="none"></ellipse><ellipse cx="78" cy="82" rx="5" ry="3.4" fill="#FFB4A8" stroke="none"></ellipse>
+<path d="M98 22L101 31L110 34L101 37L98 46L95 37L86 34L95 31Z" fill="#FFC94A" stroke-width="2.5"></path>
+</g></svg>
