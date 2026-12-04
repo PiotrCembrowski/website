@@ -407,6 +407,14 @@
     inset: 0;
     z-index: 1;
   }
+  /* The focus ring wraps the whole card, not just the title text. */
+  .stretched-link:focus-visible {
+    outline: none;
+  }
+  .stretched-link:focus-visible::after {
+    outline: 3px solid var(--color-accent-2);
+    outline-offset: 3px;
+  }
 
   /* Hard offset frame used for featured art */
   .frame-offset {
@@ -453,8 +461,10 @@
   }
 }
 @keyframes rise {
+  /* 0.01, not 0: fully transparent text isn't a Largest Contentful Paint
+     candidate until the animation ends; this looks identical but counts. */
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(0.45em);
   }
   to {

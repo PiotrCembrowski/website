@@ -20,7 +20,7 @@ export function GameCard({ game, headingLevel = 3 }: { game: Game; headingLevel?
       <div className="flex flex-1 flex-col gap-3 p-5">
         <GameBadges game={game} />
         <Heading className="text-d4">
-          <Link href={`/games/${game.slug}`} className="stretched-link no-underline focus-visible:outline-none">
+          <Link href={`/games/${game.slug}`} className="stretched-link no-underline">
             {game.title}
           </Link>
         </Heading>

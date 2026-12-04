@@ -75,9 +75,11 @@ export function Hero({ featured }: { featured?: Game }) {
               <Link
                 href={`/games/${featured.slug}`}
                 className="group block rotate-[2.5deg] transition-transform duration-300 hover:rotate-[1deg]"
-                aria-label={`${featured.title}: ${statusLabels[featured.status].toLowerCase()}`}
               >
                 <span className="tape absolute -top-3 left-6 z-10">{tape}</span>
+                <span className="sr-only">
+                  : {featured.title}, {statusLabels[featured.status].toLowerCase()}
+                </span>
                 <span className="frame-offset card-art relative block aspect-[16/10] bg-bg shadow-[12px_12px_0_var(--color-accent)]">
                   <GameArt game={featured} priority />
                 </span>

@@ -1,0 +1,9 @@
+# Netlify: build the static export and publish out/.
+# Headers live in public/_headers. No redirects: never add a catch-all
+# "/* /index.html 200" rule (it would make missing game builds look present).
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"

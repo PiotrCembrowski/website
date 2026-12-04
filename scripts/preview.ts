@@ -4,6 +4,8 @@
  *   - /                    → out/index.html
  *   - unknown paths        → out/404.html with a real 404 status
  *   - HEAD supported       (the game player HEAD-checks builds)
+ *   - gzip for text assets (every real host compresses; without it local
+ *     Lighthouse runs are badly skewed)
  * Zero dependencies, so the preview can't drift from host behaviour because of
  * a library's own rewrite rules (e.g. SPA fallbacks).
  *
@@ -12,6 +14,7 @@
  */
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
+import { createGzip } from "node:zlib";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "out");
@@ -76,9 +79,11 @@ const server = createServer((req, res) => {
   const served = file ?? path.join(ROOT, "404.html");
   const type = TYPES[path.extname(served).toLowerCase()] ?? "application/octet-stream";
   const size = isFile(served) ? statSync(served).size : 0;
+  const compressible = /^(text\/|application\/(json|xml)|image\/svg)/.test(type) && size > 1024;
+  const gzip = compressible && /\bgzip\b/.test(String(req.headers["accept-encoding"] ?? ""));
   res.writeHead(status, {
     "Content-Type": type,
-    "Content-Length": size,
+    ...(gzip ? { "Content-Encoding": "gzip", Vary: "Accept-Encoding" } : { "Content-Length": size }),
     "Cache-Control": "no-cache",
     "X-Content-Type-Options": "nosniff",
   });
@@ -86,7 +91,9 @@ const server = createServer((req, res) => {
     res.end();
     return;
   }
-  createReadStream(served).pipe(res);
+  const stream = createReadStream(served);
+  if (gzip) stream.pipe(createGzip({ level: 6 })).pipe(res);
+  else stream.pipe(res);
   if (process.env.PREVIEW_LOG) console.log(status, method, pathname);
 });
 
