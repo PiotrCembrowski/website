@@ -171,7 +171,12 @@ for (const g of games.filter((x) => x.demo)) {
 for (const g of shown) {
   if (!g.player) continue;
   const file = path.join(OUT, g.player.url.replace(/^\//, ""));
-  if (site.showDemos || !g.demo) ok(existsSync(file), `${g.slug}: player build missing in out/: ${g.player.url}`);
+  if (!(site.showDemos || !g.demo)) continue;
+  ok(existsSync(file), `${g.slug}: player build missing in out/: ${g.player.url}`);
+  if (existsSync(file) && g.player.url.endsWith("/index.html")) {
+    const href = g.player.url.slice(0, -"index.html".length);
+    ok(readFileSync(file, "utf8").includes(`<base href="${href}">`), `${g.slug}: build has no <base href="${href}"> (relative assets break on clean-URL hosts)`);
+  }
 }
 
 // Rough size report: total JS shipped.
