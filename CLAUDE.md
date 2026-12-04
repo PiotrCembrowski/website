@@ -6,8 +6,8 @@ Studio website for **Original Bedroom Rockers** (independent game studio). Next.
 
 - **Never invent facts.** No people, founding dates, history, team size, awards, quotes, stats, emails, phone numbers or social handles. Missing info → `null` or a placeholder in `src/config/site.ts` / data files with a `// TODO(owner):` comment. Copy about the studio is values and intent, first-person plural.
 - **No fake functionality.** No dead `#` links, no forms that pretend to submit, no social icons for unset profiles. Unconfigured features are hidden or say "coming soon" (plain text, not links).
-- **No third-party scripts, trackers, cookies, embeds or font CDNs.** Share links are plain intent URLs. Game builds in `public/play/` must not load third-party scripts either (strip portal SDKs; see `scripts/games/`).
-- **Keep dependencies minimal.** Runtime deps: next, react, react-dom, lucide-react. Justify anything new. Prefer CSS and `IntersectionObserver` over animation libraries.
+- **No third-party scripts, trackers, cookies, embeds or font CDNs.** The one exception is Vercel Web Analytics (`<Analytics />` in `app/layout.tsx`): cookieless, its script served from our own `/_vercel/insights/` path, rendered only in Vercel builds (`VERCEL=1`). Add nothing else. Share links are plain intent URLs. Game builds in `public/play/` must not load third-party scripts either (strip portal SDKs; see `scripts/games/`).
+- **Keep dependencies minimal.** Runtime deps: next, react, react-dom, lucide-react, @vercel/analytics. Justify anything new. Prefer CSS and `IntersectionObserver` over animation libraries.
 - Read `node_modules/next/dist/docs/` before relying on remembered Next.js APIs: version 16 differs from older docs (async `params`, no `next lint`, Turbopack default, `PageProps<'/route'>` helpers from `next typegen`).
 
 ## Static export limits

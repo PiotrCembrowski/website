@@ -2,7 +2,7 @@
 export const PRINCIPLES = [
   { title: "Original or nothing", body: "Every game starts from an idea of our own." },
   { title: "Fun is the only rule", body: "If it isn't fun to play, it doesn't ship." },
-  { title: "Play it here", body: "Straight in your browser. No installs, no trackers." },
+  { title: "Play it here", body: "Straight in your browser. No installs, no ads." },
   { title: "Handmade, done right", body: "Rough edges in the look. None in the controls." },
 ] as const;
 

@@ -52,7 +52,7 @@ const SECTIONS = [
     id: "respect",
     title: "Respect for players",
     body: [
-      "No trackers on this site, no cookie banners, no dark patterns. You came to play, so the games load on click and get out of your way.",
+      "No ads, no cookies, no dark patterns. You came to play, so the games load on click and get out of your way.",
     ],
   },
 ];

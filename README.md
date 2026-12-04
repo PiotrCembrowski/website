@@ -6,7 +6,8 @@ The home of **Original Bedroom Rockers**, an independent game studio. Visitors f
 
 - **Next.js 16 (App Router) + React 19 + TypeScript 6 (strict)**, fully static (`output: "export"`).
 - **Tailwind CSS v4** with design tokens in `src/app/globals.css` (`@theme`).
-- **No trackers, no cookies, no third-party scripts, no font CDNs.** Fonts are downloaded at build time by `next/font` and served from our own domain.
+- **No cookies, no third-party scripts, no font CDNs.** Fonts are downloaded at build time by `next/font` and served from our own domain.
+- **Analytics: Vercel Web Analytics only** (`@vercel/analytics`, cookieless). It renders only in builds made on Vercel (`VERCEL=1`), loads its script from the site's own `/_vercel/insights/` path, and needs Web Analytics enabled in the Vercel project (Project → Analytics → Enable). Builds made anywhere else ship no analytics at all.
 - Runtime dependencies: `next`, `react`, `react-dom`, `lucide-react` (UI icons). Nothing else.
 
 ---

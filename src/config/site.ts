@@ -87,7 +87,8 @@ export const site = {
   /**
    * Legal pages. `null` → listed as "coming soon" (plain text, not a link).
    * TODO(owner): publish a privacy policy and a legal notice (imprint), then
-   * add their paths here.
+   * add their paths here. The privacy policy should mention Vercel Web
+   * Analytics (cookieless page-view analytics, see app/layout.tsx).
    */
   legal: {
     privacy: null as string | null,

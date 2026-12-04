@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Big_Shoulders } from "next/font/google";
 import { ViewTransition } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { site } from "@/config/site";
 import { Header } from "@/components/layout/Header";
@@ -82,6 +83,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <div className="grain" aria-hidden="true" />
         <RouteEffects />
+        {/* Vercel Web Analytics (cookieless). Its script is served from this
+            site's own /_vercel/insights/ path, which only exists on Vercel, so
+            it renders only in builds made there (Vercel sets VERCEL=1). */}
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

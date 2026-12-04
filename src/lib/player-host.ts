@@ -1,7 +1,8 @@
 /**
  * PlayerHost: the seam where ads, analytics or a platform SDK could plug into
  * the game player later. NOT implemented: the default host does nothing, and
- * the site shows no ads and runs no analytics.
+ * the site shows no ads, and games get no analytics hooks (site-wide page
+ * analytics is Vercel Web Analytics, see app/layout.tsx).
  */
 
 /** Messages a game build may send to the page with `parent.postMessage`. */
