@@ -35,7 +35,7 @@ NEXT_PUBLIC_SHOW_DEMOS=true npm run dev
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server (Turbopack). |
-| `npm run build` | `validate-games` → `next build` (static export to `out/`) → post-build step (strips demo builds unless demos are on). |
+| `npm run build` | `sync-demos` (copies demo builds from `demos/play/` into `public/play/` only when demos are on, otherwise removes them) → `validate-games` → `next build` (static export to `out/`). Nothing edits `out/` afterwards: Vercel deploys from `public/` and the Next.js build directly, so `out/` edits would never reach it. |
 | `npm run typecheck` | `next typegen` + `tsc --noEmit`. |
 | `npm run lint` | ESLint (flat config): `eslint-config-next` (core web vitals + TypeScript) + `jsx-a11y` recommended. |
 | `npm run validate-games` | Checks the game catalog and news: slugs, required fields, alt text, dates, and that every `player.url`, cover, screenshot and `ogImage` file exists in `public/`. Runs before every build. |
@@ -78,7 +78,8 @@ src/
   lib/placeholder-art.ts  seeded PRNG + palette choice for generated art
   lib/player-host.ts      PlayerHost adapter interface + typed postMessage listener (no-op default)
   components/             ui/ · layout/ · games/ · player/ · forms/ · home/
-scripts/                  validate-games · check-build · postbuild · preview · og-image · games/
+scripts/                  sync-demos · validate-games · check-build · preview · og-image · games/
+demos/play/<slug>/        demo game builds (copied into public/ only when demos are on)
 public/
   play/<slug>/            raw game builds (only ever loaded inside the player iframe)
   assets/games/<slug>/    covers, screenshots, OG images
@@ -95,7 +96,7 @@ Pages and game builds never share a path: `/games/tower-defense` is the page, `/
 Adding one object to `src/data/games.ts` (plus its files in `public/`) is the **only** step. The library, genre filters, homepage featured/recent sections, related games, the game's own page, its metadata, the sitemap and the static params all update from the catalog.
 
 1. **Pick a slug.** Lowercase kebab-case, unique, permanent: it becomes the URL `/games/<slug>`. Don't change it after launch.
-2. **Add the build** (if the game is playable) to `public/play/<slug>/` with an `index.html` at its root. Use **relative** asset paths (e.g. Vite `base: './'`), because the build is served from `/play/<slug>/`. The post-build step adds `<base href="/play/<slug>/">` to the build's `index.html`, so those paths still resolve when a clean-URL host (Vercel `cleanUrls`, Netlify pretty URLs) redirects `/play/<slug>/index.html` to `/play/<slug>`; `check-build` fails if it's missing. No third-party scripts: strip portal SDKs from the site's copy of the build (see how Tower Defense does it below).
+2. **Add the build** (if the game is playable) to `public/play/<slug>/` with an `index.html` at its root. Use **relative** asset paths (e.g. Vite `base: './'`), because the build is served from `/play/<slug>/`. **Put `<base href="/play/<slug>/" />` at the top of the build's `<head>`**: Vercel (`cleanUrls`) redirects `/play/<slug>/index.html` to `/play/<slug>`, where `./assets/x.js` would resolve to `/play/assets/x.js` and the game would load blank. `validate-games` fails the build if a build with relative paths lacks it. Demo builds (`demo: true`) go in `demos/play/<slug>/` instead; `scripts/sync-demos.ts` copies them into `public/` only when `NEXT_PUBLIC_SHOW_DEMOS=true` (and gitignore that `public/play/<slug>/`). No third-party scripts: strip portal SDKs from the site's copy of the build (see how Tower Defense does it below).
 3. **Add images** (optional) to `public/assets/games/<slug>/`, already optimized (WebP/AVIF for covers and screenshots). Note each image's width and height.
    - `cover`: e.g. 1600×1000. Without one, the site generates poster-style placeholder art from the slug.
    - `ogImage`: a 1200×630 **PNG or JPG** for social previews (crawlers ignore WebP). Without one, a PNG/JPG cover is used, else the default `og-image.png`.

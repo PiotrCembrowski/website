@@ -11,6 +11,9 @@
 #      scripts. Without it the game runs on its built-in LocalAdapter.
 #   2. The "+$75 ad" rewarded-ad button only renders on CrazyGames. Off-portal
 #      it showed no ad and simply granted cash; the site shows no ads.
+# After the build, <base href="/play/tower-defense/"> goes into index.html:
+# Vercel (cleanUrls) serves the build at /play/tower-defense with no trailing
+# slash, where Vite's relative "./assets/..." paths would otherwise 404.
 # The game's own repository is never modified.
 #
 # Usage:
@@ -43,6 +46,9 @@ npm run build
 rm -rf "$DEST"
 mkdir -p "$DEST"
 cp -R dist/. "$DEST/"
+sed -i.bak 's|<head>|<head>\n    <base href="/play/tower-defense/" />|' "$DEST/index.html"
+rm -f "$DEST/index.html.bak"
+grep -q '<base href="/play/tower-defense/"' "$DEST/index.html" || { echo "error: could not add <base> to index.html" >&2; exit 1; }
 
 echo "Imported tower-defence@$COMMIT into public/play/tower-defense/"
 echo "Record this commit in the commit message of the website change."

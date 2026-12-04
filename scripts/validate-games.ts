@@ -4,7 +4,7 @@
  *
  *   npm run validate-games
  */
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { games, type Game } from "../src/data/games";
 import { news } from "../src/data/news";
@@ -34,6 +34,15 @@ function publicFileExists(urlPath: string): boolean {
   const file = path.join(PUBLIC, clean);
   if (!file.startsWith(PUBLIC)) return false;
   return existsSync(file) && statSync(file).isFile();
+}
+
+/** True if an HTML file loads anything by a relative URL ("./x", "x", "../x"). */
+export function hasRelativeUrls(html: string): boolean {
+  for (const m of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']*)["']/gi)) {
+    const value = m[1] ?? "";
+    if (value && !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value)) return true;
+  }
+  return false;
 }
 
 function requireText(game: Game, field: keyof Game, label = String(field)): void {
@@ -102,8 +111,22 @@ games.forEach((game, index) => {
   if (game.player) {
     const { url, aspectRatio } = game.player;
     if (!url) errors.push(`${id}: player.url is empty`);
-    else if (!publicFileExists(url)) errors.push(`${id}: player.url file not found in public/: ${url}`);
     else if (!url.startsWith("/play/")) errors.push(`${id}: player.url must live under /play/ (game builds never share a path with pages)`);
+    else {
+      // Demo builds live in demos/play/ and are copied into public/ only when demos are on.
+      const file = game.demo ? path.join(ROOT, "demos", url) : path.join(PUBLIC, url);
+      const where = game.demo ? "demos/" : "public/";
+      if (!existsSync(file) || !statSync(file).isFile()) errors.push(`${id}: player.url file not found in ${where}: ${url}`);
+      else if (!game.demo && existsSync(path.join(ROOT, "demos", "play", game.slug))) errors.push(`${id}: not a demo, but demos/play/${game.slug}/ exists`);
+      else if (url.endsWith("/index.html") && hasRelativeUrls(readFileSync(file, "utf8"))) {
+        // On Vercel (cleanUrls) the build is served at /play/<slug> with no
+        // trailing slash, where "./assets/x.js" resolves to /play/assets/x.js.
+        // A <base> tag pins relative paths to the build's own folder.
+        const href = url.slice(0, -"index.html".length);
+        if (!readFileSync(file, "utf8").includes(`<base href="${href}"`))
+          errors.push(`${id}: ${url} uses relative paths but has no <base href="${href}" /> in <head> (it would load blank on Vercel)`);
+      }
+    }
     if (aspectRatio !== undefined && !/^\d+(\.\d+)?\/\d+(\.\d+)?$/.test(aspectRatio)) {
       errors.push(`${id}: invalid player.aspectRatio "${aspectRatio}" (e.g. "16/9")`);
     }

@@ -175,7 +175,8 @@ for (const g of shown) {
   ok(existsSync(file), `${g.slug}: player build missing in out/: ${g.player.url}`);
   if (existsSync(file) && g.player.url.endsWith("/index.html")) {
     const href = g.player.url.slice(0, -"index.html".length);
-    ok(readFileSync(file, "utf8").includes(`<base href="${href}">`), `${g.slug}: build has no <base href="${href}"> (relative assets break on clean-URL hosts)`);
+    const html = readFileSync(file, "utf8");
+    if (/\b(src|href)=["']\.\//.test(html)) ok(html.includes(`<base href="${href}"`), `${g.slug}: build has no <base href="${href}"> (relative assets break on clean-URL hosts)`);
   }
 }
 

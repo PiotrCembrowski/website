@@ -7,9 +7,9 @@
     "node": ">=20.9.0"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "tsx scripts/sync-demos.ts && next dev",
     "validate-games": "tsx scripts/validate-games.ts",
-    "build": "npm run validate-games && next build && tsx scripts/postbuild.ts",
+    "build": "tsx scripts/sync-demos.ts && npm run validate-games && next build",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "check-build": "tsx scripts/check-build.ts",

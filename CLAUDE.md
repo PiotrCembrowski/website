@@ -18,7 +18,8 @@ Studio website for **Original Bedroom Rockers** (independent game studio). Next.
 
 - `src/data/games.ts` is the **only** place a game is defined. Everything (library, filters, homepage, related, game page, metadata, sitemap, static params) derives from it through `src/lib/games.ts`. Keep `games.ts` free of `@/` imports (build scripts load it).
 - `npm run validate-games` runs before every build; add a check there when adding a catalog field.
-- NEW is computed (released within 30 days), never stored. Demo games (`demo: true`) are hidden unless `NEXT_PUBLIC_SHOW_DEMOS=true`, never in the sitemap, and stripped from `out/play/` by `scripts/postbuild.ts`.
+- NEW is computed (released within 30 days), never stored. Demo games (`demo: true`) are hidden unless `NEXT_PUBLIC_SHOW_DEMOS=true`, never in the sitemap. Their builds live in `demos/play/<slug>/` and `scripts/sync-demos.ts` copies them into `public/play/` only when demos are on. Never post-process `out/`: Vercel deploys `public/` and the Next build directly and never sees it.
+- Game builds with relative asset paths need `<base href="/play/<slug>/" />` in `<head>` (Vercel `cleanUrls` serves them at `/play/<slug>` without a trailing slash). `validate-games` enforces it.
 - Pages and builds never share a path: page `/games/<slug>`, build `/play/<slug>/index.html`.
 - Client components import pure helpers from `src/lib/game-utils.ts`, never `src/lib/games.ts` (that pulls the whole catalog into the bundle). Pass data and server-rendered nodes as props instead.
 

@@ -6,5 +6,7 @@ next-env.d.ts
 .env*.local
 .env
 /screenshots/
+# Demo game builds: copied from demos/play/ by scripts/sync-demos.ts
+/public/play/amp-catch/
 /lighthouse/
 .DS_Store
