@@ -42,7 +42,7 @@ NEXT_PUBLIC_SHOW_DEMOS=true npm run dev
 | `npm run check-build` | Inspects `out/` after a build: static HTML for every route and game, correct title/description/canonical/Open Graph/Twitter tags, one `<h1>`, JSON-LD, `404.html`, `sitemap.xml`, `robots.txt`, no demo leaks, no external scripts. Run with the same `NEXT_PUBLIC_SHOW_DEMOS` as the build. |
 | `npm run preview` | Serves `out/` at http://localhost:3000 the way Netlify/Cloudflare do: clean URLs, real 404s with `404.html`, HEAD support. `PORT=4000 npm run preview` to change the port. |
 | `npm run og-image` | Re-renders `public/og-image.png` (1200×630) from a brand template with Playwright. Needs a build first. |
-| `npm run import:tower-defense` | Rebuilds Tower Defense from its own repo into `public/play/tower-defense/` (see below). |
+| `npm run import:tower-defense` | Rebuilds Neon TD from its own repo into `public/play/tower-defense/` (see below). |
 
 A full local check before deploying:
 
@@ -96,7 +96,7 @@ Pages and game builds never share a path: `/games/tower-defense` is the page, `/
 Adding one object to `src/data/games.ts` (plus its files in `public/`) is the **only** step. The library, genre filters, homepage featured/recent sections, related games, the game's own page, its metadata, the sitemap and the static params all update from the catalog.
 
 1. **Pick a slug.** Lowercase kebab-case, unique, permanent: it becomes the URL `/games/<slug>`. Don't change it after launch.
-2. **Add the build** (if the game is playable) to `public/play/<slug>/` with an `index.html` at its root. Use **relative** asset paths (e.g. Vite `base: './'`), because the build is served from `/play/<slug>/`. **Put `<base href="/play/<slug>/" />` at the top of the build's `<head>`**: Vercel (`cleanUrls`) redirects `/play/<slug>/index.html` to `/play/<slug>`, where `./assets/x.js` would resolve to `/play/assets/x.js` and the game would load blank. `validate-games` fails the build if a build with relative paths lacks it. Demo builds (`demo: true`) go in `demos/play/<slug>/` instead; `scripts/sync-demos.ts` copies them into `public/` only when `NEXT_PUBLIC_SHOW_DEMOS=true` (and gitignore that `public/play/<slug>/`). No third-party scripts: strip portal SDKs from the site's copy of the build (see how Tower Defense does it below).
+2. **Add the build** (if the game is playable) to `public/play/<slug>/` with an `index.html` at its root. Use **relative** asset paths (e.g. Vite `base: './'`), because the build is served from `/play/<slug>/`. **Put `<base href="/play/<slug>/" />` at the top of the build's `<head>`**: Vercel (`cleanUrls`) redirects `/play/<slug>/index.html` to `/play/<slug>`, where `./assets/x.js` would resolve to `/play/assets/x.js` and the game would load blank. `validate-games` fails the build if a build with relative paths lacks it. Demo builds (`demo: true`) go in `demos/play/<slug>/` instead; `scripts/sync-demos.ts` copies them into `public/` only when `NEXT_PUBLIC_SHOW_DEMOS=true` (and gitignore that `public/play/<slug>/`). No third-party scripts: strip portal SDKs from the site's copy of the build (see how Neon TD does it below).
 3. **Add images** (optional) to `public/assets/games/<slug>/`, already optimized (WebP/AVIF for covers and screenshots). Note each image's width and height.
    - `cover`: e.g. 1600×1000. Without one, the site generates poster-style placeholder art from the slug.
    - `ogImage`: a 1200×630 **PNG or JPG** for social previews (crawlers ignore WebP). Without one, a PNG/JPG cover is used, else the default `og-image.png`.
@@ -153,9 +153,9 @@ Adding one object to `src/data/games.ts` (plus its files in `public/`) is the **
 
 **Optional game ↔ site messages.** A build may `parent.postMessage({ source: "obr-game", type: "ready" | "start" | "pause" | "resume" | "gameover" | "error", score? }, "*")`. The player only accepts messages from the game's own iframe and origin, and passes them to a `PlayerHost` (`src/lib/player-host.ts`). The default host does nothing: no ads, no analytics.
 
-### Updating Tower Defense
+### Updating Neon TD
 
-Tower Defense lives in its own repository (`PiotrCembrowski/tower-defence`, Vite + React). Its site build is made by:
+Neon TD (slug `tower-defense`) lives in its own repository (`PiotrCembrowski/tower-defence`, Vite + React). Its site build is made by:
 
 ```bash
 npm run import:tower-defense -- /path/to/tower-defence
@@ -176,7 +176,7 @@ Nimbus Acres lives in its own repository (`PiotrCembrowski/farm`, Vite + React +
 npm run import:nimbus-acres -- /path/to/farm
 ```
 
-(default path: `../farm`). Same flow as Tower Defense, with `scripts/games/nimbus-acres.patch`, which for the site build only:
+(default path: `../farm`). Same flow as Neon TD, with `scripts/games/nimbus-acres.patch`, which for the site build only:
 
 1. removes the Google Fonts `<link>`s and bundles Fredoka and Nunito from `@fontsource` packages (installed for the build only, not added to the game's `package.json`);
 2. always uses the no-op platform adapter, so the CrazyGames SDK adapter isn't in the build;

@@ -167,8 +167,13 @@ export default async function GamePage({ params }: PageProps<"/games/[slug]">) {
             <dd>{game.platforms.join(", ")}</dd>
             <dt className="label-sm self-center text-muted">Status</dt>
             <dd>{status}</dd>
-            <dt className="label-sm self-center text-muted">Released</dt>
-            <dd>{releaseLabel ?? (game.status === "released" ? "Not set" : "Not announced")}</dd>
+            {/* A released game without a date shows no row rather than "Not set". */}
+            {(releaseLabel || game.status !== "released") && (
+              <>
+                <dt className="label-sm self-center text-muted">Released</dt>
+                <dd>{releaseLabel ?? "Not announced"}</dd>
+              </>
+            )}
           </dl>
 
           {game.alsoOn && game.alsoOn.length > 0 && (

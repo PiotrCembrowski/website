@@ -70,9 +70,8 @@ export interface Game {
 export const games: Game[] = [
   {
     slug: "tower-defense",
-    // TODO(owner): confirm title. The game build itself is titled
-    // "NEON LINE TD" (marked as a placeholder name in its own repository).
-    title: "Tower Defense",
+    // Slug stays "tower-defense": it's the live URL (/games/tower-defense).
+    title: "Neon TD",
     // Copy below is taken from the game's own submission kit and in-game
     // help (PiotrCembrowski/tower-defence: submission/README.md, HowToPlay).
     // TODO(owner): review the tagline and description.
@@ -96,8 +95,8 @@ export const games: Game[] = [
     genre: "Strategy",
     tags: ["tower defense", "neon", "upgrades", "boss waves"],
     platforms: ["Browser", "Mobile"],
-    // TODO(owner): switch to "released" and set releaseDate when it launches.
-    status: "in-development",
+    status: "released",
+    releaseDate: "2026-12-05",
     featured: true,
     // TODO(owner): replace with real cover art (e.g. 1600×1000 WebP).
     cover: null,
@@ -105,7 +104,7 @@ export const games: Game[] = [
     screenshots: [
       {
         src: "/assets/games/tower-defense/gameplay.webp",
-        alt: "Tower Defense mid-wave: cyan and ember lanes wind across a dark grid while colored towers fire on diamond-shaped enemies; the weapon grid sits on the right.",
+        alt: "Neon TD mid-wave: cyan and ember lanes wind across a dark grid while colored towers fire on diamond-shaped enemies; the weapon grid sits on the right.",
         width: 1600,
         height: 765,
       },
